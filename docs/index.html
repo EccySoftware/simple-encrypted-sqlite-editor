@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simple Encrypted SQLite Editor: open Xojo-encrypted SQLite databases on Linux</title>
+<meta name="description" content="A free, MIT-licensed Linux editor for SQLite databases, including ones encrypted by Xojo apps with the SQLite Encryption Extension (AES-128 and AES-256), which SQLCipher-based tools can't open.">
+<style>
+:root { --bg:#f9fafb; --text:#1f2629; --soft:#56626b; --line:#d6dbe0; --panel:#edf0f3; --accent:#1d5fa6; --on-accent:#fff; color-scheme:light dark; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#15191d; --text:#e4e8eb; --soft:#a2adb6; --line:#323a42; --panel:#1e242a; --accent:#86b6ec; --on-accent:#0d1a28; }
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font:1.04rem/1.6 system-ui, "Noto Sans", sans-serif; }
+main, footer { max-width:50rem; margin:0 auto; padding:0 1.25rem; }
+h1 { font-size:clamp(1.9rem, 5.5vw, 2.7rem); line-height:1.1; margin:3.5rem 0 1rem; letter-spacing:-.02em; }
+h2 { font-size:1.35rem; line-height:1.25; margin:3rem 0 .75rem; }
+h3 { font-size:1.05rem; margin:1.6rem 0 .5rem; }
+p, ul, ol { margin:0 0 1rem; }
+li { margin-bottom:.4rem; }
+a { color:var(--accent); }
+.lead { font-size:1.17rem; color:var(--soft); }
+.button { display:inline-block; background:var(--accent); color:var(--on-accent); padding:.7rem 1.2rem; border-radius:6px; text-decoration:none; font-weight:600; margin:.5rem .6rem .5rem 0; }
+.button.plain { background:transparent; color:var(--accent); border:1px solid var(--accent); }
+.button:focus-visible, a:focus-visible { outline:3px solid var(--text); outline-offset:3px; }
+code { font-family:ui-monospace, "Noto Sans Mono", monospace; font-size:.9em; }
+:not(pre) > code { background:var(--panel); padding:.08em .32em; border-radius:4px; }
+pre { background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:.8rem 1rem; overflow-x:auto; line-height:1.45; }
+.note { background:var(--panel); border-left:4px solid var(--accent); border-radius:4px; padding:.9rem 1.2rem; }
+.note p:last-child { margin:0; }
+.table { overflow-x:auto; }
+table { border-collapse:collapse; width:100%; margin-bottom:1rem; }
+th, td { text-align:left; vertical-align:top; padding:.55rem .9rem .55rem 0; border-bottom:1px solid var(--line); }
+th { font-weight:600; }
+.shot { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:8px; margin-top:2rem; }
+.caption { color:var(--soft); font-size:.92rem; margin-top:.5rem; }
+footer { color:var(--soft); font-size:.92rem; border-top:1px solid var(--line); margin-top:3.5rem; padding-top:1.25rem; padding-bottom:3rem; }
+</style>
+</head>
+<body>
+<main>
+<h1>Simple Encrypted SQLite Editor</h1>
+<p class="lead">Open, inspect and edit SQLite databases encrypted by Xojo apps, on Linux. Plain SQLite databases work too. Free and open source (MIT).</p>
+<p><a class="button" href="https://github.com/EccySoftware/simple-encrypted-sqlite-editor/releases/latest">Download .rpm / .deb</a><a class="button plain" href="https://github.com/EccySoftware/simple-encrypted-sqlite-editor">Source on GitHub</a></p>
+<p>For 64-bit Intel and AMD Linux (x86_64). Tested on Fedora (Budgie, KDE Plasma) and Ubuntu 26.04 LTS.</p>
+
+<p><img class="shot" src="screenshot.png" width="1000" height="678" alt="The main window with an AES-256 encrypted demo database open: a list of tables on the left and the products table's rows on the right, with Add Row, Delete Rows, New Table, Structure and SQL buttons below."></p>
+<p class="caption">An AES-256 encrypted database open for editing (demo data).</p>
+
+<h2>The problem it solves</h2>
+<p>Xojo encrypts SQLite databases (<code>SQLiteDatabase.EncryptionKey</code>, <code>Encrypt</code>) with the <strong>SQLite Encryption Extension (SEE)</strong>, the commercial add-on from the SQLite developers. The free tools most people reach for, such as DB Browser for SQLite, SQLiteStudio and the <code>sqlcipher</code> shell, use SQLCipher or similar formats, which are not compatible. Given a Xojo-encrypted file, they report <em>“file is not a database”</em>.</p>
+<p>So on Linux there was no free way to look inside the encrypted database your own Xojo app writes, short of writing a throwaway Xojo tool each time. This program is that tool, finished. It is built with Xojo, so it reads and writes exactly the format your apps use.</p>
+
+<h2>Keys: what to type</h2>
+<p>Type the same key your app sets as <code>EncryptionKey</code>. The program tries AES-128 and AES-256 itself, so you don't need to know which one was used.</p>
+<div class="table">
+<table>
+<thead><tr><th>In your Xojo code</th><th>Cipher</th><th>Type in the Password box</th></tr></thead>
+<tbody>
+<tr><td><code>db.EncryptionKey = "secret"</code></td><td>AES-128</td><td><code>secret</code></td></tr>
+<tr><td><code>db.EncryptionKey = "aes256:secret"</code></td><td>AES-256</td><td><code>secret</code> or <code>aes256:secret</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>“Try AES-256 first” only changes the order of the two attempts. The window title shows which cipher opened the file, for example <code>[encrypted, AES-256]</code>.</p>
+<div class="note">
+<p>Files the program encrypts or re-keys are ordinary Xojo/SEE databases: your app opens them with the matching <code>EncryptionKey</code>. That makes it handy for preparing an encrypted seed database to ship with an app, or for changing the key of an existing one.</p>
+</div>
+
+<h2>Features</h2>
+<h3>Browsing and editing</h3>
+<ul>
+<li>Table list and a data grid with sortable, resizable columns.</li>
+<li>Edit cells in place (each change is confirmed before it is written), add rows, delete rows. Select rows with Ctrl-click, Shift-click or the right-click menu.</li>
+<li><strong>SQL window</strong> for ad-hoc queries and statements (Ctrl+Enter runs them; errors are shown in the window).</li>
+<li><strong>Structure</strong> window for a table's columns, <strong>New Table</strong>, and changes to an existing table's structure.</li>
+</ul>
+<p><img class="shot" src="editing.png" width="1000" height="678" alt="Editing a cell: the fountain pen's price has been changed to 16.75, and a dialog asks “Save the change to products.price (row 5)?”, showing the old value 18.5 and the new value 16.75, with OK and Cancel."></p>
+<p class="caption">Editing a cell: nothing is written until you confirm the old and new values.</p>
+<p><img class="shot" src="sql.png" width="900" height="650" alt="The SQL window: the query SELECT sku, name, price, stock FROM products ORDER BY price DESC, with the message “12 row(s) returned in 0 ms.” and the twelve rows listed below, most expensive first."></p>
+<p class="caption">The SQL window: type a query, press Run or Ctrl+Enter, and the rows appear below. If you select part of the text, only that part is run.</p>
+<h3>Database menu</h3>
+<ul>
+<li><strong>Encrypt</strong>, <strong>Change Password</strong> and <strong>Remove Encryption</strong>, with AES-128 or AES-256. Each offers to make a backup first.</li>
+<li><strong>Save Decrypted Copy</strong>: writes a plain copy you can open in any SQLite tool, and leaves the original untouched.</li>
+<li><strong>Vacuum</strong> (the file stays encrypted) and <strong>Check Integrity</strong> (integrity and foreign-key checks).</li>
+<li><strong>Export</strong> a table to CSV or JSON.</li>
+<li><strong>Import CSV</strong> into a new table (column types worked out from the data) or an existing one, with a preview and a choice of separator, in a single transaction.</li>
+<li><strong>Dump to SQL</strong> (schema and data as a plain <code>.sql</code> file) and <strong>Import SQL File</strong>, which runs in a transaction and is rolled back if any statement fails.</li>
+</ul>
+<p>The <strong>New…</strong> button on the opening screen creates an empty database, encrypted if you type a password.</p>
+
+<h2>Install</h2>
+<p>Download the package from the <a href="https://github.com/EccySoftware/simple-encrypted-sqlite-editor/releases/latest">latest release</a>, then:</p>
+<pre><code># Fedora and other RPM systems
+sudo dnf install ./simple-encrypted-sqlite-editor-1.33-1.x86_64.rpm
+
+# Debian, Ubuntu, Mint
+sudo apt install ./simple-encrypted-sqlite-editor_1.33-1_amd64.deb</code></pre>
+<p>It installs to <code>/opt/simple-encrypted-sqlite-editor</code>, with a menu entry and the command <code>simple-encrypted-sqlite-editor</code>. It needs only GTK 3, GLib, X11 and libunwind from the system. SQLite with SEE is built into the Xojo runtime that comes with it.</p>
+
+<h2>Build from source</h2>
+<p>The project is in Xojo's text format, for <strong>Xojo 2025r2</strong> or later. Xojo lets anyone build Linux apps that use SQLite for free, encryption included. Saving changes to a text-format project needs a Xojo licence.</p>
+<pre><code>git clone https://github.com/EccySoftware/simple-encrypted-sqlite-editor.git
+cd simple-encrypted-sqlite-editor
+
+# Close Xojo first. Set XOJO=/path/to/Xojo if it isn't in ~/xojo2025r2
+tools/build.sh
+
+# Makes the .rpm and .deb in dist/ (the .rpm needs rpm-build)
+tools/package.sh all</code></pre>
+<p><code>build.sh</code> drives the IDE through its scripting socket, so no clicks are needed. You can also just open <code>SimpleEncryptedSQLiteEditor.xojo_project</code> and build for Linux 64-bit.</p>
+
+<h2>Limits</h2>
+<ul>
+<li>It opens plain SQLite and the AES-128 and AES-256 SEE formats that Xojo writes. It does <strong>not</strong> open SQLCipher databases: use DB Browser for SQLite for those.</li>
+<li>Linux x86_64 only.</li>
+<li>A lost key can't be recovered: that is the point of encryption. Keep copies of anything you change.</li>
+</ul>
+
+<h2>Licence</h2>
+<p>MIT, Copyright (c) 2026 EccySoftware. See the <a href="https://github.com/EccySoftware/simple-encrypted-sqlite-editor/blob/main/LICENSE">LICENSE</a>.</p>
+<p>Made with <a href="https://www.xojo.com">Xojo</a>. The “Made with Xojo” logo in the About box and splash screen is Xojo, Inc.'s trademark, shown as Xojo's licence requires. It is not covered by the MIT licence. The bundled Xojo runtime libraries are under Xojo's own terms.</p>
+</main>
+<footer>
+<p>Simple Encrypted SQLite Editor 1.33 · <a href="https://github.com/EccySoftware/simple-encrypted-sqlite-editor/issues">Report a problem</a> · <a href="mailto:software@eccleston.com">software@eccleston.com</a></p>
+</footer>
+</body>
+</html>
