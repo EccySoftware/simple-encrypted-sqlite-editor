@@ -1,0 +1,8 @@
+# Built program and packages (attached to GitHub releases instead)
+Builds - */
+dist/
+# Xojo and editor leftovers
+*.xojo_uistate
+*.obsolete*
+.DS_Store
+*~
