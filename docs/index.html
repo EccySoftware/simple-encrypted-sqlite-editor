@@ -79,6 +79,8 @@ footer { color:var(--soft); font-size:.92rem; border-top:1px solid var(--line); 
 <p class="caption">Editing a cell: nothing is written until you confirm the old and new values.</p>
 <p><img class="shot" src="sql.png" width="900" height="650" alt="The SQL window: the query SELECT sku, name, price, stock FROM products ORDER BY price DESC, with the message “12 row(s) returned in 0 ms.” and the twelve rows listed below, most expensive first."></p>
 <p class="caption">The SQL window: type a query, press Run or Ctrl+Enter, and the rows appear below. If you select part of the text, only that part is run.</p>
+<p><img class="shot" src="new-table.png" width="740" height="620" alt="The New Table window for a table called suppliers, with five fields: id INTEGER primary key with auto increment, name TEXT not null, email VARCHAR(120) unique, rating INTEGER default 0 and active BOOLEAN default 1. Below, the CREATE TABLE statement that will be run."></p>
+<p class="caption">Creating a table: add fields with their type, size, Not null, Primary key, Auto increment, Unique and Default, and see the exact <code>CREATE TABLE</code> statement before it runs.</p>
 <h3>Database menu</h3>
 <ul>
 <li><strong>Encrypt</strong>, <strong>Change Password</strong> and <strong>Remove Encryption</strong>, with AES-128 or AES-256. Each offers to make a backup first.</li>
