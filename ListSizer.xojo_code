@@ -1,10 +1,11 @@
 #tag Module
 Protected Module ListSizer
 	#tag Method, Flags = &h0
-		Sub FitColumns(lb As DesktopListBox, maxWidths() As Integer, includeHeader As Boolean)
+		Sub FitColumns(lb As DesktopListBox, maxWidths() As Integer, includeHeader As Boolean, headerMax As Integer = 0)
 		  ' v1.21: sizes each column of a list to the width of its data.
 		  ' maxWidths(c) is the widest column c may be (0 = no limit).
 		  ' includeHeader = True also makes room for the header text.
+		  ' v1.33: headerMax > 0 limits how wide the header alone can make a column.
 		  Const kMinWidth As Integer = 30       ' never narrower than this, so a column stays visible
 		  Const kCellPadding As Integer = 12    ' room either side of the text
 		  Const kHeaderPadding As Integer = 24  ' room for the sort arrow
@@ -29,6 +30,7 @@ Protected Module ListSizer
 		    If includeHeader Then
 		      g.Bold = True
 		      w = g.TextWidth(lb.HeaderAt(c)) + kHeaderPadding
+		      If headerMax > 0 Then w = Min(w, headerMax)
 		    End If
 		    g.Bold = lb.Bold
 

@@ -1344,7 +1344,9 @@ End
 
 	#tag Method, Flags = &h21
 		Private Sub AutoSizeColumns()
-		  ' v1.21: each column is as wide as its data (the header is not measured),
+		  ' v1.21: each column is as wide as its data,
+		  ' v1.33: and wide enough for its header too (the header alone counts up to 150),
+		  ' so short values no longer shrink the header to "…".
 		  ' but text and BLOB columns are never wider than 200, and other columns
 		  ' never wider than 400. The user can still drag the dividers in the header.
 		  Const kTextMaxWidth As Integer = 200
@@ -1359,7 +1361,8 @@ End
 		    End If
 		  Next
 		  
-		  ListSizer.FitColumns(DataList, maxWidths, False)
+		  Const kHeaderMaxWidth As Integer = 150
+		  ListSizer.FitColumns(DataList, maxWidths, True, kHeaderMaxWidth)
 		End Sub
 	#tag EndMethod
 

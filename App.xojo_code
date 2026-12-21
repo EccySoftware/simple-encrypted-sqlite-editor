@@ -48,6 +48,13 @@ Inherits DesktopApplication
 
 
 	#tag Note, Name = Version History
+		Version 1.33 (21 Dec 2026)
+		- Main window columns now make room for their header as well as their data, so a column
+		  with short values (e.g. "a") no longer shows its header as "…". The header alone can
+		  widen a column to at most 150 pixels, so very long column names stay compact; the
+		  data limits (200 for text and BLOB, 400 for others) are unchanged.
+		  (ListSizer.FitColumns has a new optional headerMax parameter.)
+		
 		Version 1.32 (21 Dec 2026)
 		- New name: Simple Encrypted SQLite Editor. It is set once, in App.kAppName, and used by the splash
 		  screen, the About box, the Help menu's About item, the main window's title (which said

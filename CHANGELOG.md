@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.33 (21 Dec 2026)
+- Columns are now wide enough for their header, so short values no longer shrink it to "…".
+
 ## 1.32 (21 Dec 2026): first public release
 - New name: **Simple Encrypted SQLite Editor**, used in every window, the About box and the splash screen.
 - About box shows "Copyright (c) 2026 EccySoftware".
