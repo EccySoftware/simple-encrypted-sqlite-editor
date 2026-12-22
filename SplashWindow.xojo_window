@@ -55,6 +55,18 @@ End
 
 #tag WindowCode
 	#tag Event
+		Sub Closing()
+		  ' v1.34: the login window waits until the splash screen has gone, so the splash is
+		  ' never hidden behind it. Stop the timer too, so this happens only once.
+		  Timer.CancelCallLater(AddressOf CloseSplash)
+		  If Not mLoginShown Then
+		    mLoginShown = True
+		    LoginWindow.Show
+		  End If
+		End Sub
+	#tag EndEvent
+
+	#tag Event
 		Sub Opening()
 		  ' v1.31: splash screen shown at start-up. Xojo's licence requires the "Made with Xojo"
 		  ' logo here too, with a link to https://www.xojo.com. It closes by itself after
@@ -76,6 +88,11 @@ End
 		  Return New Rect((Self.Width - kLogoWidth) / 2, 120, kLogoWidth, MWXLogo.HeightFor(kLogoWidth) + 26)
 		End Function
 	#tag EndMethod
+
+
+	#tag Property, Flags = &h21
+		Private mLoginShown As Boolean
+	#tag EndProperty
 
 
 	#tag Constant, Name = kLogoWidth, Type = Double, Dynamic = False, Default = \"240", Scope = Private

@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.34 (22 Dec 2026)
+- The splash screen now appears first, and the login window opens when it closes. Before, the login window could cover the splash screen.
+
 ## 1.33 (21 Dec 2026)
 - Columns are now wide enough for their header, so short values no longer shrink it to "…".
 

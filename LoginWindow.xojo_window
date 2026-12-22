@@ -23,7 +23,7 @@ Begin DesktopWindow LoginWindow
    Resizeable      =   False
    Title           =   "Open Database"
    Type            =   0
-   Visible         =   True
+   Visible         =   False
    Width           =   520
    Begin DesktopButton btnCancel
       AllowAutoDeactivate=   True

@@ -48,6 +48,12 @@ Inherits DesktopApplication
 
 
 	#tag Note, Name = Version History
+		Version 1.34 (22 Dec 2026)
+		- The splash screen now appears on its own first; the login window opens when it closes
+		  (after 3 seconds, or when clicked). Before, both opened together and the login window
+		  could cover the splash screen. LoginWindow starts hidden (Visible = False) and
+		  SplashWindow.Closing shows it, once, and cancels the splash's timer.
+		
 		Version 1.33 (21 Dec 2026)
 		- Main window columns now make room for their header as well as their data, so a column
 		  with short values (e.g. "a") no longer shows its header as "…". The header alone can
